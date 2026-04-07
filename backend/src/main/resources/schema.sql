@@ -1,0 +1,64 @@
+CREATE TABLE IF NOT EXISTS sys_user (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(100) NOT NULL,
+  role VARCHAR(20) NOT NULL,
+  phone VARCHAR(20),
+  account_status VARCHAR(20) DEFAULT 'ACTIVE',
+  last_login_time DATETIME,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS dormitory (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  building VARCHAR(20) NOT NULL,
+  room VARCHAR(20) NOT NULL,
+  capacity INT DEFAULT 4,
+  manager_id BIGINT
+);
+
+CREATE TABLE IF NOT EXISTS repair_request (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  student_id BIGINT NOT NULL,
+  dorm_id BIGINT NOT NULL,
+  repair_type VARCHAR(50) NOT NULL,
+  description TEXT NOT NULL,
+  image_url VARCHAR(255),
+  status VARCHAR(20) NOT NULL,
+  phone VARCHAR(20),
+  priority VARCHAR(20) DEFAULT 'NORMAL',
+  reject_reason VARCHAR(255),
+  result_note VARCHAR(500),
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  update_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS repair_order (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  request_id BIGINT NOT NULL,
+  repairman_id BIGINT NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  assigner_id BIGINT,
+  assign_time DATETIME,
+  start_time DATETIME,
+  finish_time DATETIME,
+  image_url VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS repair_review (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  order_id BIGINT NOT NULL,
+  score INT NOT NULL,
+  comment TEXT,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS repair_flow_log (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  request_id BIGINT NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  operator_id BIGINT,
+  operator_role VARCHAR(20),
+  remark VARCHAR(500),
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>发起报修 - 宿舍报修系统</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+<style>
+        .tech-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tech-input:focus {
+            border-color: #0ea5e9;
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+            outline: none;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-200 min-h-screen flex">
+<!-- 侧边导航逻辑同首页 -->
+<aside class="w-64 bg-[#020617] border-r border-slate-800 flex flex-col hidden md:flex">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<span class="iconify text-sky-400 text-3xl" data-icon="solar:buildings-bold-duotone"></span>
+<span class="font-bold text-lg tracking-tight text-white line-clamp-1">宿舍报修系统</span>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-slate-800/50 transition-all" href="student_index.html">
+<span class="iconify text-xl" data-icon="solar:home-smile-angle-bold"></span>
+<span>首页概览</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg sidebar-item-active bg-sky-500/10 border-l-4 border-sky-500 text-sky-400" href="student_repair.html">
+<span class="iconify text-xl" data-icon="solar:pen-new-square-bold"></span>
+<span>我要报修</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-slate-800/50 transition-all" href="student_list.html">
+<span class="iconify text-xl" data-icon="solar:clipboard-list-bold"></span>
+<span>我的报修</span>
+</a>
+</nav>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto">
+<header class="h-16 border-b border-slate-800 bg-[#020617]/50 backdrop-blur flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-2 text-slate-400 text-sm">
+<span>学生端</span>
+<span class="iconify" data-icon="iconamoon:arrow-right-2-light"></span>
+<span class="text-slate-200">故障报修</span>
+</div>
+<div class="text-sm text-slate-500 font-mono">2026-03-07 10:45:22</div>
+</header>
+<div class="p-8 max-w-4xl mx-auto">
+<div class="bg-slate-900/50 border border-slate-800 rounded-3xl p-8 shadow-2xl">
+<div class="flex items-center gap-4 mb-10 border-b border-slate-800 pb-6">
+<div class="w-14 h-14 bg-sky-500/20 rounded-2xl flex items-center justify-center text-sky-400">
+<span class="iconify text-3xl" data-icon="solar:shield-warning-bold"></span>
+</div>
+<div>
+<h1 class="text-2xl font-bold text-white">报修信息登记</h1>
+<p class="text-slate-500 text-sm">请详细填写报修内容，我们将尽快安排师傅上门。</p>
+</div>
+</div>
+<form class="space-y-8" onsubmit="event.preventDefault(); alert('报修提交成功！'); window.location.href='student_list.html';">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="block text-sm font-medium text-slate-400 mb-2">宿舍楼栋</label>
+<select class="w-full tech-input rounded-xl px-4 py-3 appearance-none">
+<option>1号楼</option>
+<option>2号楼</option>
+<option>3号楼</option>
+<option>研究生公寓 A座</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-400 mb-2">房间号</label>
+<input class="w-full tech-input rounded-xl px-4 py-3" placeholder="例如：304" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="block text-sm font-medium text-slate-400 mb-2">维修类型</label>
+<select class="w-full tech-input rounded-xl px-4 py-3 appearance-none">
+<option>水电维修</option>
+<option>木工门锁</option>
+<option>空调家电</option>
+<option>校园网络</option>
+<option>其他</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-400 mb-2">联系电话</label>
+<input class="w-full tech-input rounded-xl px-4 py-3" placeholder="留下手机号便于联系" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-400 mb-2">故障详细描述</label>
+<textarea class="w-full tech-input rounded-xl px-4 py-3" placeholder="请详细描述故障现象（选填，如：水龙头漏水、空调不制冷等）" rows="4"></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-400 mb-2">故障图片上传</label>
+<div class="border-2 border-dashed border-slate-700 rounded-2xl p-10 flex flex-col items-center justify-center hover:border-sky-500/50 hover:bg-sky-500/5 transition-all cursor-pointer group">
+<span class="iconify text-5xl text-slate-600 group-hover:text-sky-500 transition-colors mb-4" data-icon="solar:camera-add-bold"></span>
+<p class="text-slate-500">点击上传或将图片拖拽到此处</p>
+<p class="text-[10px] text-slate-600 mt-2">支持 JPG, PNG, 不超过 5MB (最多3张)</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-yellow-500/80 bg-yellow-500/10 p-4 rounded-xl">
+<span class="iconify" data-icon="solar:info-circle-bold"></span>
+<p>温馨提示：夜间报修如遇紧急情况（如大面积漏水、断电），请直接拨打后勤紧急电话 0351-XXXXXXX</p>
+</div>
+<div class="flex gap-4 pt-6">
+<button class="flex-1 btn-gradient text-white font-bold py-4 rounded-xl transition-transform active:scale-95" type="submit">
+                            提交报修申请
+                        </button>
+<button class="px-8 border border-slate-700 hover:bg-slate-800 text-slate-400 rounded-xl font-bold transition-colors" type="reset">
+                            重置
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</body>
+</html>
